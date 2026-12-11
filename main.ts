@@ -26,6 +26,32 @@ for (const required of ["refactor:", "cheerfully", "exes", "sandwich"]) {
   }
 }
 
+// The joke escalates in order: private life, health, money, sandwich.
+// If a future edit shuffles that order, the punchline dies, so pin it.
+const escalation = ["exes", "diagnoses", "debts", "sandwich"];
+let cursor = -1;
+for (const beat of escalation) {
+  const at = message.indexOf(beat);
+  if (at <= cursor) {
+    throw new Error(`escalation out of order at ${beat}`);
+  }
+  cursor = at;
+}
+// One sentence, ending in a full stop: no second thought at 3 A.M.
+if (!message.endsWith(".")) {
+  throw new Error("commit message must end with a full stop");
+}
+const sentenceEnds = message.match(/[.!?](\s|$)/g) ?? [];
+if (sentenceEnds.length !== 1) {
+  throw new Error(`exactly one sentence, found ${sentenceEnds.length}`);
+}
+// None of the tired developer cliches the brief rules out.
+for (const cliche of ["standup", "deploy", "sorry", "tests pass"]) {
+  if (message.toLowerCase().includes(cliche)) {
+    throw new Error(`cliche slipped in: ${cliche}`);
+  }
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), message + "\n", "utf8");
