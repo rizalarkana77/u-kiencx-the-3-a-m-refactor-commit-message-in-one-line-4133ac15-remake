@@ -1,5 +1,6 @@
 // 3 A.M. refactor commit (remake): cheerful, certain, slightly alarming.
-// Nobody asked search to know this much about everyone.
+// Nobody asked search to know this much about everyone, least of
+// all the sandwich. It is, however, extremely confident.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
